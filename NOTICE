@@ -1,0 +1,29 @@
+THIRD-PARTY NOTICE
+==================
+
+本项目的自有代码（index.html、css/app.css、js/*.js）为原创，采用 MIT 许可。
+
+vendor/tess/ 目录下内置了以下开源组件，未做修改，原样分发，
+仅用于在浏览器本地完成简体中文文字识别（不上传任何用户数据）：
+
+1. Tesseract.js
+   文件：vendor/tess/tesseract.min.js、vendor/tess/worker.min.js
+   版权：Copyright contributors to Tesseract.js
+   许可：Apache License 2.0
+   来源：https://github.com/naptha/tesseract.js
+
+2. tesseract.js-core
+   文件：vendor/tess/tesseract-core-lstm.wasm.js、vendor/tess/tesseract-core-simd-lstm.wasm.js
+   版权：Copyright contributors to tesseract.js-core
+   许可：Apache License 2.0
+   来源：https://github.com/naptha/tesseract.js-core
+
+3. chi_sim.traineddata（简体中文识别模型）
+   文件：vendor/tess/chi_sim.traineddata.gz
+   版权：Copyright contributors to the Tesseract OCR project
+   许可：Apache License 2.0
+   来源：https://github.com/tesseract-ocr/tessdata
+
+Apache License 2.0 全文：https://www.apache.org/licenses/LICENSE-2.0
+
+以上组件为本项目所依赖的第三方开源库，非本项目原创代码。

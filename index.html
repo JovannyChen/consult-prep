@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="会诊前：把散落在多家医院的病历资料，整理成上级医院医生五分钟能读完的一页会诊摘要。">
+<title>会诊前 · 把几年的病历压成一页</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d6b62">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="会诊前">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">会诊前</span>
+    <span class="tagline">把几年的病历，压成医生能读完的一页</span>
+  </div>
+  <div class="topacts">
+    <button class="btn ghost sm" id="btnDemo">看示例</button>
+    <button class="btn ghost sm" id="btnPrint" hidden>打印</button>
+  </div>
+</header>
+
+<nav class="steps" id="stepper">
+  <button class="step is-active" data-go="1"><i>1</i><span>装资料</span></button>
+  <button class="step" data-go="2"><i>2</i><span>校对</span></button>
+  <button class="step" data-go="3"><i>3</i><span>出摘要</span></button>
+</nav>
+
+<main id="main">
+
+<!-- ==================== STEP 1 ==================== -->
+<section class="page" id="page1">
+
+  <div class="intro">
+    <h1>先把资料倒进来，剩下的交给它。</h1>
+    <p>它不做诊断。它只做一件事：把你手里散在几家医院、跨越几年的检查结果，按医生会诊时的阅读顺序重新排一遍——哪些数在变、变到哪一步、哪个医生说了不一样的话。</p>
+    <div class="intro-tip">
+      <b>不联网、不上传。</b>所有内容只存在你这台设备的浏览器里，关掉页面也不会丢。要换设备或发给家人时，用最后的「下载文字版」。
+    </div>
+  </div>
+
+  <!-- 1. 病人 -->
+  <section class="card" data-open="1">
+    <h2 class="card-h"><span class="num">01</span>病人是谁<em>这一段决定医生用什么思路看你</em></h2>
+    <div class="card-b">
+      <div class="grid-3">
+        <label class="fld"><span>称呼</span><input id="p-name" placeholder="李女士"></label>
+        <label class="fld"><span>性别</span>
+          <select id="p-sex"><option value="">选择</option><option>女</option><option>男</option></select>
+        </label>
+        <label class="fld"><span>年龄</span><input id="p-age" type="number" placeholder="68"></label>
+      </div>
+
+      <label class="fld mt"><span>这次去，最想让医生帮你定的是哪一件事 <b class="req">只写一件</b></span>
+        <textarea id="p-question" rows="2" placeholder="例：贫血查了四年没找到出血点，胃肠镜和腹部 CT 都做过（都没看小肠），下一步该先做哪个检查、该由哪个科牵头？"></textarea>
+        <small class="hint">写不成一句话，说明你还没想清楚。这一栏空着，专家就会从零开始问你，五分钟就过去了。</small>
+      </label>
+
+      <label class="fld mt"><span>现病史 <b class="req">按「什么时候 + 发生了什么 + 怎么处理 + 结果」写</b></span>
+        <textarea id="p-hpi" rows="5" placeholder="四年前体检发现贫血，最低 75 g/L，查过胃肠镜未见出血点。今年六月突发腹泻每日十余次伴低热腹痛，抗感染治疗两周后好转。七月复查血红蛋白回升到 94 g/L。"></textarea>
+      </label>
+
+      <label class="fld mt"><span>既往史 / 长期病</span>
+        <textarea id="p-pmh" rows="3" placeholder="冠心病（2022 年支架植入）、高血压、类风湿关节炎二十余年、慢性肾脏病、结肠憩室"></textarea>
+      </label>
+
+      <div class="grid-2 mt">
+        <label class="fld"><span>过敏史</span><input id="p-allergy" placeholder="否认 / 具体药名"></label>
+        <label class="fld"><span>家族史</span><input id="p-family" placeholder="否认 / 具体"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 用药 -->
+  <section class="card" data-open="1">
+    <h2 class="card-h"><span class="num">02</span>现在在吃什么药<em>这一栏经常是解开谜题的那把钥匙</em></h2>
+    <div class="card-b">
+      <p class="lead">一种药一行，写清剂量和频次。医生看到「阿司匹林 + 消化道出血」「来氟米特 + 腹泻」，脑子里会自动跳出几种可能——你不写，他就永远想不到。</p>
+      <div id="medList" class="rows"></div>
+      <button class="btn line sm" data-add="med">+ 加一种药</button>
+    </div>
+  </section>
+
+  <!-- 3. 化验单 -->
+  <section class="card" data-open="1">
+    <h2 class="card-h"><span class="num">03</span>化验单<em>直接粘贴文字，它会自己认</em></h2>
+    <div class="card-b">
+      <label class="fld"><span>把化验单上的字复制粘贴进来 <b class="req">一次一张，先写日期</b></span>
+        <textarea id="labPaste" rows="6" placeholder="2026-06-22
+血红蛋白 75 g/L 115-150 ↓
+C 反应蛋白 166.28 mg/L 0-10 ↑
+粪钙卫蛋白 646.1 μg/g ≤50 ↑"></textarea>
+      </label>
+      <div class="row-acts">
+        <button class="btn primary sm" id="btnParse">识别这张单子</button>
+        <button class="btn line sm" id="btnManualLab">手动加一行</button>
+        <span class="mini" id="parseMsg"></span>
+      </div>
+      <small class="hint">识别规则：认得出「项目 + 数值 + 单位 + 参考范围」这四件东西，认得出 ↑↓ 箭头。认不出的行会留在下面的空白行里让你补，不会悄悄丢掉。</small>
+      <div id="labPreview" class="lab-preview" hidden></div>
+    </div>
+  </section>
+
+  <!-- 4. 就诊与意见 -->
+  <section class="card" data-open="1">
+    <h2 class="card-h"><span class="num">04</span>去过哪几家、各家怎么说<em>这是最容易被忽略、也最值钱的一段</em></h2>
+    <div class="card-b">
+      <p class="lead">患者习惯按时间讲，医生习惯按「谁说的、凭什么、结论是什么」看。把每家的结论单独填一行，后面它会自动把不同意见并排摆出来，让你一眼看到分歧在哪。</p>
+      <div id="opList" class="rows"></div>
+      <button class="btn line sm" data-add="op">+ 加一条就诊记录</button>
+
+      <h3 class="sub-h">还发生过什么（手术、住院、外伤、换药）</h3>
+      <div id="evList" class="rows"></div>
+      <button class="btn line sm" data-add="ev">+ 加一个事件</button>
+    </div>
+  </section>
+
+  <!-- 5. 原始资料 -->
+  <section class="card" data-open="1">
+    <h2 class="card-h"><span class="num">05</span>手上有什么资料<em>不是上传，是拍对。每一类都写了该拍哪一版</em></h2>
+    <div class="card-b">
+      <p class="lead">选一个类型，它会告诉你这一类要拍哪一版、怎么拍、常见拍错在哪。照片只存在你本机，用来自己核对和给医生看，不上传。</p>
+
+      <div class="shoot-rules">
+        <b>五条通用守则</b>
+        <ul id="shootRules"></ul>
+      </div>
+
+      <div class="dtypes" id="dtypes"></div>
+
+      <div class="dhint" id="dhint" hidden></div>
+
+      <div id="docList" class="doclist"></div>
+
+      <details class="manual" id="manual">
+        <summary>完整拍摄手册：八类资料，每类要拍哪一版</summary>
+        <div id="manualBody" class="manual-b"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. 问题 -->
+  <section class="card" data-open="1">
+    <h2 class="card-h"><span class="num">06</span>你想问的问题<em>写下来，别指望当场想得起来</em></h2>
+    <div class="card-b">
+      <div id="qList" class="rows"></div>
+      <button class="btn line sm" data-add="q">+ 加一个问题</button>
+      <div class="q-hints">
+        <span>不知道问什么？常见的四类：</span>
+        <button class="chip" data-q="现在这个诊断，最不确定的地方是什么？">诊断的不确定处</button>
+        <button class="chip" data-q="下一步最该先做哪个检查？做了能改变治疗吗？">下一步检查的优先级</button>
+        <button class="chip" data-q="目前的用药里，有没有哪一种可能和现在的症状有关？">药物与症状的关系</button>
+        <button class="chip" data-q="如果这次查完还是没有结论，下一步该怎么走？">查不出结论怎么办</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="goto">
+    <button class="btn primary lg" data-go="2">校对识别结果 →</button>
+  </div>
+</section>
+
+<!-- ==================== STEP 2 ==================== -->
+<section class="page" id="page2" hidden>
+  <div class="intro slim">
+    <h1>校对。这一步不能省。</h1>
+    <p>机器认字会错，认错了的化验值比没有更危险。下面每一条都请对着原单看一遍：数值对不对、单位对不对、日期是不是这张单子的。</p>
+  </div>
+
+  <section class="card">
+    <h2 class="card-h"><span class="num">A</span>自动挑出来的疑点<em>只是提示，判断权在你和医生</em></h2>
+    <div class="card-b">
+      <div id="flags"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-h"><span class="num">B</span>化验结果<em>共 <b id="labCount">0</b> 条，点数值可改</em></h2>
+    <div class="card-b">
+      <div id="labTable"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-h"><span class="num">C</span>挑五条放进摘要<em>医生只看得进五条</em></h2>
+    <div class="card-b">
+      <p class="lead">下面是按临床权重自动排的候选，勾选你要放进去的。想自己写一条，用最后一行的输入框。</p>
+      <div id="keyPick"></div>
+      <div class="row-acts mt">
+        <input id="keyCustom" placeholder="自己写一条，例：四年来输过两次血，间隔越来越短">
+        <button class="btn line sm" id="btnKeyAdd">加入候选</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="goto">
+    <button class="btn ghost" data-go="1">← 回去补资料</button>
+    <button class="btn primary lg" data-go="3">生成会诊摘要 →</button>
+  </div>
+</section>
+
+<!-- ==================== STEP 3 ==================== -->
+<section class="page" id="page3" hidden>
+  <div class="doc-toolbar">
+    <div class="dt-left">
+      <b>会诊摘要</b>
+      <span class="mini" id="docMeta"></span>
+    </div>
+    <div class="dt-right">
+      <button class="btn line sm" id="btnCopy">复制成文字</button>
+      <label class="chk"><input type="checkbox" id="onlyFirst" checked><span>只打第一页</span></label>
+      <button class="btn line sm" id="btnPrint2">打印 / 存 PDF</button>
+      <button class="btn line sm" id="btnExport">下载文字版</button>
+      <button class="btn line sm" id="btnReset">清空重来</button>
+    </div>
+  </div>
+
+  <div class="screen-only modebar">
+    <span>现在看到的是给医生的一页。切一下可以看自己那份：</span>
+    <button class="seg is-on" data-view="doctor">给医生看</button>
+    <button class="seg" data-view="self">给自己看</button>
+  </div>
+
+  <article id="doc" class="doc"></article>
+
+  <div class="screen-only footnote">
+    这份摘要不构成诊断意见。它的作用只是把资料摆整齐，让专家少花时间问你、多花时间想你的问题。
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/dict.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/ocr.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* 只在 https 下注册，双击打开本地文件时跳过 */
+var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+if ('serviceWorker' in navigator && secure) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>

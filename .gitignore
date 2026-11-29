@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.wbapp_*
+*.genie
+
+# 软著登记材料不随仓库公开
+docs/软著/
