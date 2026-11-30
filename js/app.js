@@ -864,7 +864,7 @@
     var auto = autoSplitText();
     wrap.innerHTML = '<div class="sub-h" style="margin-top:20px">各院意见的分歧，一句话说清</div>'
       + '<textarea id="splitNote" rows="3" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;line-height:1.7" '
-      + 'placeholder="'+esc(auto || '例：A 院认为是感染，B 院认为是慢性失血，分歧点在于「这次腹泻」和「四年贫血」是不是同一件事。')+'">'
+      + 'placeholder="'+esc(auto || '例：市第一医院认为是糖尿病肾病、按流程管理；省人民医院认为眼底没有视网膜病变、蛋白尿进展过快，建议活检。分歧在「要不要取病理」。')+'">'
       + esc(S.splitNote) + '</textarea>'
       + '<p class="hint">留空的话，摘要里会用自动识别的那句。'+(auto ? '现在自动识别到：'+esc(auto) : '')+'</p>';
     box.appendChild(wrap);

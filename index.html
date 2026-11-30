@@ -51,24 +51,24 @@
     <h2 class="card-h"><span class="num">01</span>病人是谁<em>这一段决定医生用什么思路看你</em></h2>
     <div class="card-b">
       <div class="grid-3">
-        <label class="fld"><span>称呼</span><input id="p-name" placeholder="李女士"></label>
+        <label class="fld"><span>称呼</span><input id="p-name" placeholder="周先生"></label>
         <label class="fld"><span>性别</span>
           <select id="p-sex"><option value="">选择</option><option>女</option><option>男</option></select>
         </label>
-        <label class="fld"><span>年龄</span><input id="p-age" type="number" placeholder="68"></label>
+        <label class="fld"><span>年龄</span><input id="p-age" type="number" placeholder="61"></label>
       </div>
 
       <label class="fld mt"><span>这次去，最想让医生帮你定的是哪一件事 <b class="req">只写一件</b></span>
-        <textarea id="p-question" rows="2" placeholder="例：贫血查了四年没找到出血点，胃肠镜和腹部 CT 都做过（都没看小肠），下一步该先做哪个检查、该由哪个科牵头？"></textarea>
+        <textarea id="p-question" rows="2" placeholder="例：肌酐三年从 96 涨到 178。一家医院说是糖尿病肾病、按流程管就行，另一家说蛋白尿涨得太快、建议做肾活检。这一步该怎么定？"></textarea>
         <small class="hint">写不成一句话，说明你还没想清楚。这一栏空着，专家就会从零开始问你，五分钟就过去了。</small>
       </label>
 
       <label class="fld mt"><span>现病史 <b class="req">按「什么时候 + 发生了什么 + 怎么处理 + 结果」写</b></span>
-        <textarea id="p-hpi" rows="5" placeholder="四年前体检发现贫血，最低 75 g/L，查过胃肠镜未见出血点。今年六月突发腹泻每日十余次伴低热腹痛，抗感染治疗两周后好转。七月复查血红蛋白回升到 94 g/L。"></textarea>
+        <textarea id="p-hpi" rows="5" placeholder="2014 年确诊 2 型糖尿病，一直口服降糖药。2023 年体检查出肌酐偏高（96），当时医生说在正常范围，没再管。今年复查肌酐 178、尿蛋白 2+，自觉尿里泡沫增多，久坐后双脚踝水肿。膝盖疼了三年，自己买止痛药吃了两年。"></textarea>
       </label>
 
       <label class="fld mt"><span>既往史 / 长期病</span>
-        <textarea id="p-pmh" rows="3" placeholder="冠心病（2022 年支架植入）、高血压、类风湿关节炎二十余年、慢性肾脏病、结肠憩室"></textarea>
+        <textarea id="p-pmh" rows="3" placeholder="2 型糖尿病 12 年、高血压 8 年、双膝骨关节炎 3 年"></textarea>
       </label>
 
       <div class="grid-2 mt">
@@ -93,10 +93,11 @@
     <h2 class="card-h"><span class="num">03</span>化验单<em>直接粘贴文字，它会自己认</em></h2>
     <div class="card-b">
       <label class="fld"><span>把化验单上的字复制粘贴进来 <b class="req">一次一张，先写日期</b></span>
-        <textarea id="labPaste" rows="6" placeholder="2026-06-22
-血红蛋白 75 g/L 115-150 ↓
-C 反应蛋白 166.28 mg/L 0-10 ↑
-粪钙卫蛋白 646.1 μg/g ≤50 ↑"></textarea>
+        <textarea id="labPaste" rows="6" placeholder="2026-09-14
+肌酐 178 umol/L 57-97 ↑
+eGFR 32 mL/min 90-120 ↓
+血钾 5.6 mmol/L 3.5-5.3 ↑
+糖化血红蛋白 7.2 % 4.0-6.0 ↑"></textarea>
       </label>
       <div class="row-acts">
         <button class="btn primary sm" id="btnParse">识别这张单子</button>
