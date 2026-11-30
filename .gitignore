@@ -7,3 +7,6 @@ Thumbs.db
 
 # 软著登记材料不随仓库公开
 docs/软著/
+
+# Windows 本地预览脚本，不进仓库
+预览.bat
